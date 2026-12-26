@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis report - NeuroLens</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/report.css">
+</head>
+<body class="rp-body">
+<div id="nav"></div>
+
+<div class="actionbar" id="actions" hidden>
+  <div class="wrap ab-in">
+    <div class="ab-l"><a class="mini" href="/analyze">&larr; New scan</a><a class="mini" id="a-patient" href="/history">Patient history</a></div>
+    <div class="ab-r">
+      <button class="mini" id="a-copy" type="button">Copy summary</button>
+      <button class="mini" id="a-print" type="button">Print</button>
+      <a class="btn primary dl" id="a-pdf" href="#" download>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10"/></svg>
+        <span id="a-pdf-t">Download PDF</span></a>
+    </div>
+  </div>
+</div>
+
+<main class="rp-wrap">
+  <div id="loading" class="rp-loading"><div class="spin"></div><p>Preparing your report&hellip;</p></div>
+  <div id="error" class="banner err" role="alert" hidden></div>
+  <article id="paper" class="paper" hidden></article>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="/js/report.js"></script>
+</body>
+</html>

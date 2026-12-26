@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patients - NeuroLens</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="nav"></div>
+<main class="page"><div class="wrap">
+  <p class="eyebrow">Patients</p>
+  <h1>Every scan, <em>in order.</em></h1>
+  <p class="sub">Open a report, download its PDF, or tick two scans to compare them.</p>
+  <div id="banner-err" class="banner err" role="alert" hidden></div>
+  <div class="toolbar">
+    <select class="fld" id="pid" aria-label="Patient"></select>
+    <button class="btn ghost" id="compare" type="button" disabled>Compare 2 scans</button>
+    <a class="btn ghost" id="add" href="/analyze">Add scan</a>
+    <button class="btn ghost" id="del" type="button" disabled>Delete patient</button>
+    <span class="muted" id="count"></span>
+  </div>
+  <div class="tl" id="tl"></div>
+  <div class="empty-state" id="empty" hidden>No analyses yet. <a href="/analyze" style="color:var(--cy)">Run your first one</a>.</div>
+</div></main>
+<dialog id="dlg"><div id="cmp"></div><div style="text-align:right"><button class="btn ghost" id="dlg-close" type="button" style="padding:11px 20px">Close</button></div></dialog>
+<script src="/js/common.js"></script>
+<script src="/js/history.js"></script>
+</body>
+</html>

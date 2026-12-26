@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.mat
+brain_tumor_data/
+history.db
+uploads/
+images/
+models/*.pt
+*.pt
+.env

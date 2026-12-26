@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroLens - See inside the scan</title>
+<meta name="description" content="NeuroLens outlines a brain tumor on an MRI slice, predicts its type and writes a structured report. Research prototype.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="nav"></div>
+
+<section class="hero" id="top">
+  <canvas id="cover" aria-label="Animated 3-D brain made of dots. A scan plane passes through it and a tumor region lights up. Drag to rotate." role="img"></canvas>
+  <div id="tag" class="tumor-tag"><b>TUMOR REGION</b>meningioma &middot; 93%</div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">AI &middot; Brain MRI &middot; Research prototype</p>
+      <h1><span><i>See inside</i></span><span><i>the <em>scan.</em></i></span></h1>
+      <p class="lede">NeuroLens outlines the tumor on a brain MRI slice, predicts its type, and writes a structured report. Upload a slice, get a report page and a PDF.</p>
+      <div class="cta">
+        <a class="btn primary" href="/analyze">Analyze a scan
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats"><div class="wrap">
+    <div class="stats">
+      <div class="stat"><b data-count="0.80" data-dec="2">0.80</b><span>Segmentation Dice</span></div>
+      <div class="stat"><b data-count="95.7" data-dec="1" data-suf="%">95.7%</b><span>Tumor-type accuracy</span></div>
+      <div class="stat"><b data-count="3">3</b><span>Tumor types</span></div>
+      <div class="stat"><b>1 slice</b><span>to PDF report</span></div>
+    </div>
+    <p class="foot-note">Measured on held-out validation patients (v2 models). Research prototype, not a medical device.</p>
+  </div></div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps, <em>one</em> page.</h2>
+      <p>Each step is a separate model or rule, so every number in the report can be traced back to where it came from.</p>
+    </div>
+    <div class="how">
+      <ol class="steps reveal" id="steps">
+        <li class="on auto"><button type="button"><h3>Upload a slice</h3><p>A PNG, JPG, NumPy or dataset .mat file. It is resized to 256&times;256 and its brightness is rescaled.</p></button></li>
+        <li><button type="button"><h3>Outline the tumor</h3><p>A U-Net marks every pixel that looks like tumor. The largest connected region is kept as the tumor.</p></button></li>
+        <li><button type="button"><h3>Predict the type</h3><p>A square crop around the outline goes to a ResNet18 that chooses meningioma, glioma or pituitary tumor, with a probability for each.</p></button></li>
+        <li><button type="button"><h3>Write the report</h3><p>A fixed template inserts the findings: type, confidence, location and size. No free-text generation, so nothing is invented.</p></button></li>
+      </ol>
+      <div class="stage reveal" id="stage" data-step="1" aria-hidden="true">
+        <span class="tag" id="stage-tag">01 &middot; UPLOAD</span>
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="g1" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#4b5b68"/><stop offset=".6" stop-color="#26323c"/><stop offset="1" stop-color="#0c1218"/></radialGradient>
+            <linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38d6e0" stop-opacity="0"/><stop offset="1" stop-color="#38d6e0" stop-opacity=".55"/></linearGradient>
+          </defs>
+          <rect width="400" height="400" fill="#02050a"/>
+          <ellipse cx="200" cy="190" rx="150" ry="168" fill="none" stroke="#3b4a57" stroke-width="10" opacity=".8"/>
+          <ellipse cx="200" cy="190" rx="136" ry="154" fill="url(#g1)"/>
+          <g fill="none" stroke="#0c1218" stroke-width="5" stroke-linecap="round" opacity=".75">
+            <path d="M200 60C190 110 210 140 198 190S210 270 200 320"/>
+            <path d="M110 140c30 10 50-8 70 10M120 220c25-14 45 4 66-6M290 130c-26 12-52-4-70 12M285 230c-24-12-44 6-64-4"/>
+            <path d="M140 90c18 14 36 6 48 18M262 94c-18 12-36 8-46 20M150 290c20-10 36 0 46-8M250 290c-20-10-36 0-46-8"/>
+          </g>
+          <rect class="sweep" x="40" y="0" width="320" height="100"/>
+          <path class="contour" pathLength="1" d="M232 150C240 128 275 122 290 140C305 158 298 190 276 200C254 210 226 190 232 150Z"/>
+          <rect class="box" x="214" y="112" width="96" height="96" rx="3"/>
+        </svg>
+        <div class="panel p3"><div class="row"><span>meningioma</span><div class="t"><i style="--w:93%"></i></div><span>93%</span></div>
+          <div class="row"><span>pituitary</span><div class="t"><i style="--w:5%"></i></div><span>5%</span></div>
+          <div class="row"><span>glioma</span><div class="t"><i style="--w:2%"></i></div><span>2%</span></div></div>
+        <div class="panel p4">Finding: <b>tumor region detected</b><br>Type: meningioma (moderate confidence)<br>Location: middle, central part of the image<br>Size: 496 px (0.8% of image)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="band reveal">
+      <p class="eyebrow">Ready when you are</p>
+      <h2>Upload a slice. <em>Get the report.</em></h2>
+      <p>The report opens on its own page with an interactive viewer, and downloads as a standard-format PDF.</p>
+      <a class="btn primary" href="/analyze">Start analysis
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <p class="disclaimer">NeuroLens is a research prototype. It is <b>not</b> a medical device and gives no diagnosis. Use only de-identified images and patient codes, never real names. Every report must be reviewed by a qualified clinician.</p>
+  </div>
+</section>
+
+<footer class="site"><div class="wrap"><span>&copy; NeuroLens</span><span>Brain tumor segmentation &middot; classification &middot; reporting</span></div></footer>
+
+<script src="/js/common.js"></script>
+<script src="/js/cover.js"></script>
+<script>
+mountNav();
+reveal();
+
+/* count-up for the hero numbers */
+$$("[data-count]").forEach((n) => {
+  const end = parseFloat(n.dataset.count), dec = +(n.dataset.dec || 0), suf = n.dataset.suf || "";
+  const t0 = performance.now() + 700;
+  (function tick(now) {
+    const p = Math.max(0, Math.min(1, (now - t0) / 1400)), e = 1 - Math.pow(1 - p, 3);
+    n.textContent = (end * e).toFixed(dec) + suf;
+    if (p < 1) requestAnimationFrame(tick);
+  })(performance.now());
+});
+
+/* interactive "how it works": click a step, or let it play by itself until you do */
+(function () {
+  const items = $$("#steps li"), stage = $("#stage"), tag = $("#stage-tag");
+  const names = ["01 · UPLOAD", "02 · SEGMENT", "03 · CLASSIFY", "04 · REPORT"];
+  let cur = 0, timer = null, manual = false;
+  function go(i) {
+    cur = i;
+    items.forEach((li, k) => { li.classList.toggle("on", k === i); li.classList.toggle("auto", k === i && !manual); });
+    stage.dataset.step = String(i + 1);
+    tag.textContent = names[i];
+    // restart the contour animation each time the stage is re-entered
+    const c = stage.querySelector(".contour"); c.style.animation = "none"; void c.getBoundingClientRect(); c.style.animation = "";
+  }
+  function play() { clearInterval(timer); timer = setInterval(() => go((cur + 1) % items.length), 4400); }
+  items.forEach((li, i) => li.querySelector("button").addEventListener("click", () => { manual = true; clearInterval(timer); go(i); }));
+  go(0); play();
+})();
+</script>
+</body>
+</html>

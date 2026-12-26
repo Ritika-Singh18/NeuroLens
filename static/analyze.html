@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyze a scan - NeuroLens</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="nav"></div>
+<main class="page"><div class="wrap">
+  <p class="eyebrow">New analysis</p>
+  <h1>Drop in a <em>slice.</em></h1>
+  <p class="sub">One MRI slice in, one report out. Use de-identified images only.</p>
+
+  <div id="banner-demo" class="banner" hidden>Demo models are loaded. Results are for testing the app only and are not meaningful.</div>
+  <div id="banner-err" class="banner err" role="alert" hidden></div>
+
+  <div class="az">
+    <form id="form" class="card" autocomplete="off">
+      <label class="drop" id="drop">
+        <input id="file" type="file" name="file" accept=".png,.jpg,.jpeg,.npy,.mat" required>
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg></span>
+        <span class="big" id="drop-text">Drop a file or click to choose</span>
+        <span class="small" id="drop-sub">PNG, JPG, NumPy (.npy) or dataset (.mat) &middot; up to 25 MB</span>
+      </label>
+      <label class="f"><span>Patient code</span>
+        <input class="fld" id="pid" name="patient_id" list="pid-list" required maxlength="40" pattern="[A-Za-z0-9_\-]{1,40}" placeholder="e.g. P001">
+        <datalist id="pid-list"></datalist>
+        <div class="hint">Letters, digits, _ and - only. Never use a real name.</div></label>
+      <label class="f"><span>Note (optional)</span>
+        <textarea class="fld" name="note" maxlength="500" placeholder="e.g. follow-up scan, post-treatment"></textarea></label>
+      <div style="margin-top:24px"><button class="btn primary" id="go" type="submit">Run analysis
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+      <p class="form-msg" id="msg" role="status"></p>
+    </form>
+
+    <aside class="card scanner">
+      <div class="viewport" id="viewport"><div class="empty" id="vp-empty">Your slice will appear here</div><img id="vp-img" alt="Selected slice preview" hidden><div class="beam"></div></div>
+      <ol class="pipe" id="pipe">
+        <li><i></i><span>Preprocess the slice</span><small>256&times;256</small></li>
+        <li><i></i><span>Outline the tumor</span><small>U-Net</small></li>
+        <li><i></i><span>Crop and classify</span><small>ResNet18</small></li>
+        <li><i></i><span>Write the report</span><small>template</small></li>
+      </ol>
+    </aside>
+  </div>
+</div></main>
+
+<script src="/js/common.js"></script>
+<script src="/js/analyze.js"></script>
+</body>
+</html>
