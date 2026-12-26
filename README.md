@@ -1,6 +1,7 @@
 # NeuroLens: leakage-aware brain tumor segmentation, classification and structured reporting
 
-Research prototype (not a medical device). ABES Engineering College, B.Tech CSE 2026-27.
+Research prototype (not a medical device).
+ABES Engineering College, B.Tech CSE 2026-27.
 Repository: https://github.com/Ritika-Singh18/NeuroLens
 Dataset: Cheng/Figshare brain tumor dataset (3,064 T1-CE slices, CC BY 4.0), https://doi.org/10.6084/m9.figshare.1512427 (not included here).
 
